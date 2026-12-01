@@ -23,7 +23,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-list-ul">
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="format_list_bulleted">
                             <field name="log_count" widget="statinfo" string="Logs"/>
                         </button>
                     </div>

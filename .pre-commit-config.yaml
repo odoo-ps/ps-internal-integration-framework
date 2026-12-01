@@ -27,7 +27,7 @@ exclude: |
   /migrations/util\.py$|
   /migrations/.*\.xml$
 default_language_version:
-  python: python3
+  python: python3.12
   node: "24.21.0"
 repos:
   - repo: local

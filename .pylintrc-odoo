@@ -15,7 +15,7 @@ deprecated-odoo-model-methods=
         '20.0': {'_check_access', '_check_field_access', '_init_column', '_table_has_rows'}
     }
 license-allowed=OEEL-1,OPL-1
-valid-odoo-versions=19.0
+valid-odoo-versions=20.0
 
 [MESSAGES CONTROL]
 disable=all

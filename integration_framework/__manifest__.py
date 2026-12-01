@@ -1,6 +1,6 @@
 {
     "name": "Integration Framework",
-    "version": "19.0.2.0.0",
+    "version": "20.0.2.0.0",
     "summary": "HTTP and SFTP connectors with auth, retries and logging",
     "author": "Odoo PS",
     "website": "https://www.odoo.com",
@@ -8,7 +8,7 @@
     "depends": ["mail"],
     "external_dependencies": {"python": ["paramiko"]},
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/integration_connector_views.xml",
         "views/integration_connector_log_views.xml",
         "views/integration_framework_menus.xml",
