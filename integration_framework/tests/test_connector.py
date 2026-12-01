@@ -158,7 +158,7 @@ class TestConnector(ConnectorCase):
 
         field = self.connector._fields["http_auth_token"]
         self.assertEqual(
-            self.env.cache.get(self.connector, field, None),
+            field._get_cache(self.env).get(self.connector.id),
             "Bearer refreshed",
             "the fetched token must outlive the invalidation that follows the grant",
         )

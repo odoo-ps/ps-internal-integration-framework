@@ -321,7 +321,7 @@ class Connector(models.Model):
             return False
         # This REPEATABLE READ snapshot predates the token's commit on the other cursor:
         # re-reading it would yield the expired one, so seed the cache.
-        self.env.cache.set(self, self._fields["http_auth_token"], new_token)
+        self._fields["http_auth_token"]._update_cache(self, new_token)
         return True
 
     def _refresh_auth_token_locked(self, old_token):

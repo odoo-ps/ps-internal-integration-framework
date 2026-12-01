@@ -3,5 +3,5 @@ _commit: 3.0.1
 _src_path: git@github.com:odoo-ps/psbe-ps-tech-tools.git
 include_prettierxml: true
 include_ruff_format: true
-odoo_version: 18.0
+odoo_version: 19.0
 push_configs: true

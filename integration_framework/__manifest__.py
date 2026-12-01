@@ -1,6 +1,6 @@
 {
     "name": "Integration Framework",
-    "version": "18.0.2.0.0",
+    "version": "19.0.2.0.0",
     "summary": "HTTP and SFTP connectors with auth, retries and logging",
     "author": "Odoo PS",
     "website": "https://www.odoo.com",
