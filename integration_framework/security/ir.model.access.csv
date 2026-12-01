@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_integration_connector_admin,access.integration.connector.admin,model_integration_connector,base.group_system,1,1,1,1
+access_integration_connector_log_admin,access.integration.connector.log.admin,model_integration_connector_log,base.group_system,1,0,0,1

@@ -1,0 +1,35 @@
+# Odoo
+*.log
+*.conf
+*.ini
+filestore/
+sessions/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.python-version
+.ruff_cache/
+.mypy_cache/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+.eslintcache
+package-lock.json
+
+# Editors
+.vscode/
+.idea/
+jsconfig.json
+.prettierrc.local.cjs
+*.swp
+*.swo
+.DS_Store
+
+# OS
+Thumbs.db

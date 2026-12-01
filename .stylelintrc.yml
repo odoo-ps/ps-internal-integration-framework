@@ -1,0 +1,178 @@
+extends:
+  - stylelint-config-standard
+  - stylelint-config-standard-scss
+
+plugins:
+  - "@stylistic/stylelint-plugin"
+  - "./stylelint-odoo-ps/rules/block-single-line-single-declaration.cjs"
+
+rules:
+  # Descending
+  # Not working + source of problems in our Design context
+  no-descending-specificity: null
+
+  # Duplicate
+  declaration-block-no-duplicate-properties:
+    - true
+    - ignore: ["consecutive-duplicates-with-same-prefixless-values"]
+
+  # Empty
+  block-no-empty:
+    - true
+    - ignore: ["comments"]
+
+  # Invalid
+  # Recommended to turn it off for CSS-like languages (SCSS, Less, etc)
+  at-rule-prelude-no-invalid: null
+
+  # Unknown
+  at-rule-descriptor-no-unknown: null
+  at-rule-descriptor-value-no-unknown: null
+  declaration-property-value-no-unknown: null
+  media-feature-name-value-no-unknown: null
+  no-unknown-animations: true
+  no-unknown-custom-properties: null
+  property-no-unknown:
+    - true
+    - checkPrefixed: true
+  selector-type-no-unknown:
+    - true
+    - ignore: ["custom-elements"]
+
+  # Enforce
+  # Pattern
+  selector-class-pattern:
+    - "^[a-z0-9]+([-_][a-z0-9]+)*$"
+    - message: "Class selectors should be kebab-case or snake_case (lowercase, separated by - or _)"
+  selector-id-pattern:
+    - "^[a-z0-9]+([-_][a-z0-9]+)*$"
+    - message: "ID selectors should be kebab-case or snake_case (lowercase, separated by - or _)"
+
+  # Case
+  value-keyword-case: null # To support currentColor (CSS3 spec) and font family names
+
+  # Empty lines
+  at-rule-empty-line-before:
+    - "always"
+    - ignore: ["inside-block", "after-comment"]
+    - ignoreAtRules: ["else"]
+  comment-empty-line-before:
+    - "always"
+    - except: ["first-nested"]
+  custom-property-empty-line-before: null
+  declaration-empty-line-before: null
+  declaration-block-single-line-max-declarations: 1
+  rule-empty-line-before:
+    - "always-multi-line"
+    - ignore: ["after-comment", "first-nested"]
+
+  # Max & Min
+  number-max-precision:
+    - 2
+    - ignoreUnits: ["em", "rem", "%"]
+
+  # Notation
+  alpha-value-notation: null # Number or Percentage: does not matter.
+  color-function-notation: "legacy"
+  color-function-alias-notation: "with-alpha"
+  color-hex-length: "long"
+  keyframe-selector-notation: "percentage-unless-within-keyword-only-block"
+  media-feature-range-notation: "prefix"
+  font-family-name-quotes: "always-unless-keyword"
+  function-url-quotes:
+    - "always"
+    - except: ["empty"]
+  selector-attribute-quotes: "always"
+
+  # Whitespace inside
+  comment-whitespace-inside: "always"
+
+  # SCSS
+  scss/no-global-function-names: null
+
+  # Stylistic plugin
+  "@stylistic/color-hex-case": "lower"
+  "@stylistic/function-comma-newline-after": "always-multi-line"
+  "@stylistic/function-comma-newline-before": "never-multi-line"
+  "@stylistic/function-comma-space-after": "always-single-line"
+  "@stylistic/function-comma-space-before": "never"
+  "@stylistic/function-max-empty-lines": 1
+  "@stylistic/function-parentheses-newline-inside": "always-multi-line"
+  "@stylistic/function-parentheses-space-inside": "never-single-line"
+  "@stylistic/function-whitespace-after": "always"
+  "@stylistic/number-leading-zero": "never"
+  "@stylistic/number-no-trailing-zeros": true
+  "@stylistic/string-quotes": "double"
+  "@stylistic/unit-case": "lower"
+  "@stylistic/value-list-comma-newline-after": "always-multi-line"
+  "@stylistic/value-list-comma-newline-before": "never-multi-line"
+  "@stylistic/value-list-comma-space-after": "always-single-line"
+  "@stylistic/value-list-comma-space-before": "never"
+  "@stylistic/value-list-max-empty-lines": 1
+  "@stylistic/declaration-bang-space-after": "never"
+  "@stylistic/declaration-bang-space-before": "always"
+  "@stylistic/declaration-colon-newline-after": "always-multi-line"
+  "@stylistic/declaration-colon-space-after": "always-single-line"
+  "@stylistic/declaration-colon-space-before": "never"
+  "@stylistic/declaration-block-semicolon-newline-after": "always"
+  "@stylistic/declaration-block-semicolon-newline-before": "never-multi-line"
+  "@stylistic/declaration-block-semicolon-space-after": "always-single-line"
+  "@stylistic/declaration-block-semicolon-space-before": "never"
+  "@stylistic/declaration-block-trailing-semicolon": "always"
+  "@stylistic/block-closing-brace-empty-line-before": "never"
+  "@stylistic/block-closing-brace-newline-after":
+    - "always"
+    - ignoreAtRules: ["if", "else"]
+  "@stylistic/block-closing-brace-newline-before": "always-multi-line"
+  "@stylistic/block-closing-brace-space-after": null
+  "@stylistic/block-closing-brace-space-before": null
+  "@stylistic/block-opening-brace-newline-after": "always-multi-line"
+  "@stylistic/block-opening-brace-newline-before": null
+  "@stylistic/block-opening-brace-space-after":
+    - "always-single-line"
+    - ignore: ["at-rules"]
+  "@stylistic/block-opening-brace-space-before": "always"
+  "@stylistic/selector-attribute-brackets-space-inside": "never"
+  "@stylistic/selector-attribute-operator-space-after": "never"
+  "@stylistic/selector-attribute-operator-space-before": "never"
+  "@stylistic/selector-combinator-space-after": "always"
+  "@stylistic/selector-combinator-space-before": "always"
+  "@stylistic/selector-descendant-combinator-no-non-space": true
+  "@stylistic/selector-max-empty-lines": 0
+  "@stylistic/selector-pseudo-class-case": "lower"
+  "@stylistic/selector-pseudo-class-parentheses-space-inside": "never"
+  "@stylistic/selector-pseudo-element-case": "lower"
+  "@stylistic/selector-list-comma-newline-after": "always-multi-line"
+  "@stylistic/selector-list-comma-newline-before": "never-multi-line"
+  "@stylistic/selector-list-comma-space-after": "always-single-line"
+  "@stylistic/selector-list-comma-space-before": "never"
+  "@stylistic/media-feature-colon-space-after": "always"
+  "@stylistic/media-feature-colon-space-before": "never"
+  "@stylistic/media-feature-name-case": "lower"
+  "@stylistic/media-feature-parentheses-space-inside": "never"
+  "@stylistic/media-feature-range-operator-space-after": "always"
+  "@stylistic/media-feature-range-operator-space-before": "always"
+  "@stylistic/media-query-list-comma-newline-after": null
+  "@stylistic/media-query-list-comma-newline-before": null
+  "@stylistic/media-query-list-comma-space-after": "always-single-line"
+  "@stylistic/media-query-list-comma-space-before": "never"
+  "@stylistic/at-rule-name-case": "lower"
+  "@stylistic/at-rule-name-newline-after": null
+  "@stylistic/at-rule-name-space-after": "always"
+  "@stylistic/at-rule-semicolon-newline-after": "always"
+  "@stylistic/at-rule-semicolon-space-before": "never"
+  "@stylistic/named-grid-areas-alignment": true
+  "@stylistic/indentation": null
+  "@stylistic/linebreaks": null
+  "@stylistic/max-empty-lines": 1
+  "@stylistic/max-line-length": null
+  "@stylistic/no-empty-first-line": true
+  "@stylistic/no-eol-whitespace":
+    - true
+    - ignore: ["empty-lines"]
+  "@stylistic/no-extra-semicolons": true
+  "@stylistic/no-missing-end-of-source-newline": true
+  "@stylistic/unicode-bom": "never"
+
+  # Odoo PS
+  "odoo-ps/block-single-line-single-declaration": true

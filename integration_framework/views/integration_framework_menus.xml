@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="integration_menu_root" name="Connectors" web_icon="integration_framework,static/description/api-integration.png" sequence="90"/>
+
+    <menuitem id="integration_connector_menu" name="Connectors" parent="integration_menu_root" action="integration_connector_action" sequence="10"/>
+
+    <menuitem id="integration_connector_log_menu" name="Logs" parent="integration_menu_root" action="integration_connector_log_action" sequence="20"/>
+</odoo>

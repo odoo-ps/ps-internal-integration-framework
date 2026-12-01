@@ -1,0 +1,71 @@
+<odoo>
+    <record id="integration_connector_log_view_list" model="ir.ui.view">
+        <field name="name">integration.connector.log.view.list</field>
+        <field name="model">integration.connector.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'error'">
+                <field name="create_date"/>
+                <field name="connector_id"/>
+                <field name="log_type"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="integration_connector_log_view_form" model="ir.ui.view">
+        <field name="name">integration.connector.log.view.form</field>
+        <field name="model">integration.connector.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="connector_id"/>
+                            <field name="create_date"/>
+                        </group>
+                        <group>
+                            <field name="log_type"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <group name="sync" string="Synchronization" invisible="log_type != 'sync'">
+                        <field name="request"/>
+                        <field name="response"/>
+                    </group>
+                    <group name="process" string="Processing" invisible="log_type != 'process'">
+                        <field name="result" nolabel="1"/>
+                    </group>
+                    <group name="note" string="Note">
+                        <field name="note" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="integration_connector_log_view_search" model="ir.ui.view">
+        <field name="name">integration.connector.log.view.search</field>
+        <field name="model">integration.connector.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="connector_id"/>
+                <filter name="filter_error" string="Errors" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="filter_sync" string="Synchronization" domain="[('log_type', '=', 'sync')]"/>
+                <filter name="filter_process" string="Processing" domain="[('log_type', '=', 'process')]"/>
+                <group>
+                    <filter name="group_connector" string="Connector" context="{'group_by': 'connector_id'}"/>
+                    <filter name="group_log_type" string="Type" context="{'group_by': 'log_type'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="integration_connector_log_action" model="ir.actions.act_window">
+        <field name="name">Connector Logs</field>
+        <field name="res_model">integration.connector.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_error': 1}</field>
+    </record>
+</odoo>
